@@ -16,12 +16,15 @@ repositories {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    // This source tree uses intermediary class_/method_ names.
-    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    // Add the matching Fabric API artifact/version for Minecraft ${project.minecraft_version}
+minecraft "com.mojang:minecraft:${project.minecraft_version}"
+mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Обязательная строчка для Fabric API:
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
+
+
 
 processResources {
     inputs.property "version", project.version
